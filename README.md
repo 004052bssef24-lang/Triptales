@@ -1,89 +1,135 @@
+
 # TripTales – Travel Planning Website (MERN)
 
 SE-385 Web Frameworks semester project. Explore tourist destinations in Pakistan, plan trips with a day-wise itinerary, calculate the budget, and save favourite places. Admins manage destinations and categories.
 
 **Team:** Sania Saeed · Zoya Mateen · Khadija · Aiman Fatima · Nimra Akhlaq
 
-## Live links
+## Live Links
 
-| | |
-| --- | --- |
-| Front end (Vercel) | _add link after deployment_ |
-| API (Render) | _add link after deployment_ |
-| GitHub | _add repo link_ |
+| Platform | Link |
+|---|---|
+| Frontend (Vercel) | Coming soon |
+| Backend API | Coming soon |
+| GitHub | https://github.com/004052bssef24-lang/TripTales |
 
-**Demo logins** (created by `npm run seed`)
+## Demo Logins
+
+Created using `npm run seed`.
 
 | Role | Email | Password |
-| --- | --- | --- |
+|---|---|---|
 | User | user@triptales.com | User@123 |
 | Admin | admin@triptales.com | Admin@123 |
 
-> Render's free server sleeps when idle. Open the API link a minute before a demo.
+## Tech Stack
 
-## Tech stack
+React (Vite), React Router, Axios, Context API, Node.js, Express, MongoDB Atlas, Mongoose, JWT, bcrypt and express-validator.
 
-React (Vite) · React Router · Axios · Context API · Node.js · Express · MongoDB Atlas · Mongoose · JWT · bcrypt · express-validator
+## Folder Structure
 
-## Folder structure
-
-```
+```text
 triptales/
-├── client/                 React app (Vite)
-│   └── src/ components · pages · context · hooks · services · styles
-├── server/                 Express API
-│   └── config · models · controllers · routes · middleware · seed
-└── docs/                   TEAM_TASKS.md, ISSUES.md
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   └── styles/
+│   ├── package.json
+│   └── vercel.json
+│
+├── server/
+│   ├── config/
+│   ├── models/
+│   ├── controllers/
+│   ├── routes/
+│   ├── middleware/
+│   ├── seed/
+│   └── package.json
+│
+└── docs/
 ```
 
-## Run locally
+## Run Locally
 
-**1. Database** – create a free cluster on MongoDB Atlas, a database user, and allow network access (0.0.0.0/0). Copy the `mongodb+srv://` string.
+### 1. Database
 
-**2. Server**
+Create a MongoDB Atlas cluster and database user. Configure network access and copy the MongoDB connection string.
+
+### 2. Backend
 
 ```bash
 cd server
-cp .env.example .env      # then fill in MONGO_URI and JWT_SECRET
 npm install
-npm run seed              # categories, destinations, demo user + admin
-npm run dev               # http://localhost:5000
 ```
 
-**3. Client**
+Create `.env` using `.env.example` and configure:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+CLIENT_URL=http://localhost:5173
+PORT=5000
+```
+
+Then run:
+
+```bash
+npm run seed
+npm run dev
+```
+
+Backend: http://localhost:5000
+
+### 3. Frontend
 
 ```bash
 cd client
-cp .env.example .env      # VITE_API_URL=http://localhost:5000/api
 npm install
-npm run dev               # http://localhost:5173
 ```
 
-## API summary
+Create `.env` using `.env.example`:
 
-| Area | Endpoints | Access |
-| --- | --- | --- |
-| Auth | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` | public / logged in |
-| Categories | `GET /api/categories`, `POST`, `PUT /:id`, `DELETE /:id` | GET public, rest admin |
-| Destinations | `GET /api/destinations?search=&region=&category=`, `GET /:id`, `POST`, `PUT /:id`, `DELETE /:id` | GET public, rest admin |
-| Trips | `GET /api/trips?search=`, `GET /:id`, `POST`, `PUT /:id`, `DELETE /:id`, `POST /:id/itinerary`, `DELETE /:id/itinerary/:dayId/:activityId` | logged in, owner only |
-| Favourites | `GET /api/favorites`, `POST /:destinationId`, `DELETE /:destinationId` | logged in |
-| Admin | `GET /api/admin/stats` | admin |
+```env
+VITE_API_URL=http://localhost:5000/api
+```
 
-Collections: `users`, `categories`, `destinations`, `trips`, `favorites` (relations: destination→category, trip→user, trip→destination, favorite→user/destination).
+Run:
+
+```bash
+npm run dev
+```
+
+Frontend: http://localhost:5173
+
+## Main Features
+
+- User registration and login.
+- Browse and search tourist destinations.
+- View destination details.
+- Plan trips with day-wise itineraries.
+- Calculate trip budgets.
+- Save and remove favourite destinations.
+- View and manage personal trips.
+- Admin dashboard.
+- Manage destinations and categories.
 
 ## Deployment
 
-1. **Atlas:** cluster, DB user, Network Access `0.0.0.0/0`, copy the connection string.
-2. **Render (API):** New → Web Service → connect repo → Root Directory `server` → Build `npm install` → Start `npm start` → env vars `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` (your Vercel URL, no trailing slash). Run `npm run seed` once locally with the Atlas `MONGO_URI` in `.env`.
-3. **Vercel (client):** Add New → Project → import repo → Root Directory `client` → Framework Vite → env var `VITE_API_URL` = `https://your-api.onrender.com/api`. `client/vercel.json` makes page refresh work.
-4. Test: register, log in as user and admin, try every feature on the live site and on a phone.
+- MongoDB Atlas: Cloud database hosting.
+- Vercel: Frontend and backend deployment (subject to backend configuration).
+- Environment variables: Configure securely in the deployment dashboard.
 
-Never commit `.env`.
+Never upload `.env` files, passwords or private API keys to GitHub.
 
-## Git workflow
+## Git Workflow
 
-- One branch per issue (`feature/…`), never commit to `main`.
-- Open a pull request with `Closes #N`; a teammate reviews, comments and approves; then merge.
-- Clear commit messages ("Add trip planner form", not "update").
-- See `docs/TEAM_TASKS.md` for who does what and `docs/ISSUES.md` for all issues.
+- Use a separate branch for each issue.
+- Open pull requests for completed tasks.
+- Request teammate review before merging.
+- Use meaningful commit messages.
+
+See `docs/TEAM_TASKS.md` and `docs/ISSUES.md` for project details.
